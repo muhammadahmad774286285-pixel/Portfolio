@@ -1,0 +1,94 @@
+/* Custom styles complementing Tailwind CSS */
+
+:root {
+  --grid-color: rgba(37, 99, 235, 0.06);
+}
+
+.dark {
+  --grid-color: rgba(96, 165, 250, 0.07);
+}
+
+/* Subtle architectural grid background in Hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Ensure AOS elements are visible if AOS JS fails or loads slowly */
+html:not(.aos-ready) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Active navigation link highlight */
+.nav-link.active {
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+.dark .nav-link.active {
+  color: #60a5fa;
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+/* Skill card subtle top accent hover */
+.skill-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+/* Modal animation */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.2s ease-out;
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-item {
+  animation: toastIn 0.2s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.6);
+}

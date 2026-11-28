@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Ahmad | Software Engineering Student & Python Developer</title>
+  <meta name="description" content="Portfolio of Muhammad Ahmad — Software Engineering student at The Islamia University of Bahawalpur (IUB) and Python Developer specializing in OOP, Data Structures, and Web Development." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#0f172a',
+              950: '#091124',
+            },
+            crimson: {
+              500: '#ef4444',
+              600: '#dc2626',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-600 selection:text-white transition-colors duration-300">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-600 via-sky-500 to-crimson-600 z-50 w-0 transition-all duration-75"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-brand-900 dark:bg-brand-600 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          MA
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">Muhammad Ahmad</span>
+          <span class="block text-[11px] font-mono text-brand-600 dark:text-brand-400">BSSE • Python Dev</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="#about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">About</a>
+        <a href="#skills" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Skills</a>
+        <a href="#experience" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Experience</a>
+        <a href="#projects" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Projects</a>
+        <a href="#education" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Education</a>
+        <a href="#contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm shadow-brand-600/20 transition-all">
+          <span>Hire / Intern</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden hero-grid">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-500/10 dark:bg-brand-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-sky-400/10 dark:bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-semibold">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              Open to Software Developer &amp; Engineering Internships
+            </div>
+
+            <div class="space-y-3">
+              <p class="font-mono text-sm text-brand-600 dark:text-brand-400 font-medium">Hello, I'm</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                Muhammad Ahmad
+              </h1>
+              <div class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300 min-h-[2rem] flex items-center gap-2">
+                <span id="typed-role" class="text-brand-600 dark:text-brand-400">Software Engineering Student | Python Developer</span>
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Motivated BS Software Engineering student (3rd Semester) at <strong class="font-semibold text-slate-900 dark:text-white">The Islamia University of Bahawalpur</strong>. Focused on modular Python architecture, Object-Oriented Programming, data structures, and clean web interfaces.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-900 hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-900/15 dark:shadow-brand-600/20 transition-all hover:-translate-y-0.5">
+                <i data-lucide="folder-code" class="w-4 h-4"></i>
+                <span>View Projects</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 text-slate-800 dark:text-slate-100 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+                <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                <span>Get In Touch</span>
+              </a>
+              <button type="button" data-copy="muhammad.ahmad774286285@gmail.com" class="copy-btn inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs sm:text-sm transition-colors">
+                <i data-lucide="copy" class="w-4 h-4 text-slate-500"></i>
+                <span>Copy Email</span>
+              </button>
+            </div>
+
+            <!-- Key Metrics Bar -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800 max-w-lg">
+              <div>
+                <p class="font-display text-2xl font-bold text-slate-900 dark:text-white">3rd</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">BSSE Semester @ IUB</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl font-bold text-slate-900 dark:text-white">2023+</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Python &amp; Lab Lead</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl font-bold text-slate-900 dark:text-white">Native</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">English • Prof. Urdu</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Portrait Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end" data-aos="fade-left" data-aos-delay="100">
+            <div class="relative w-full max-w-sm">
+              <!-- Decorative Frame -->
+              <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-600/20 via-sky-500/10 to-crimson-600/15 blur-xl"></div>
+
+              <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-xl">
+                <div class="relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800 aspect-[4/5]">
+                  <img
+                    src="assets/profile.jpg"
+                    alt="Muhammad Ahmad — Software Engineering Student and Python Developer"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-4 text-white">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <p class="font-display font-bold text-base">Muhammad Ahmad</p>
+                        <p class="text-xs text-slate-200 flex items-center gap-1">
+                          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-400"></i>
+                          Bahawalnagar, Punjab, Pakistan
+                        </p>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm border border-white/20 font-mono text-[11px]">
+                        Python 3
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Code Snippet Footer inside Portrait Card -->
+                <div class="mt-3 rounded-xl bg-slate-950 text-slate-200 p-3.5 font-mono text-xs leading-relaxed border border-slate-800">
+                  <div class="flex items-center gap-1.5 mb-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="ml-2 text-[10px] text-slate-400">developer_profile.py</span>
+                  </div>
+                  <p><span class="text-purple-400">class</span> <span class="text-sky-300">Engineer</span>:</p>
+                  <p class="pl-4"><span class="text-slate-400">focus</span> = [<span class="text-emerald-300">"Python"</span>, <span class="text-emerald-300">"OOP"</span>, <span class="text-emerald-300">"DSA"</span>]</p>
+                  <p class="pl-4"><span class="text-slate-400">university</span> = <span class="text-emerald-300">"IUB (BSSE)"</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Career Objective Section -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12" data-aos="fade-up">
+          <span class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">01 / Profile &amp; Vision</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+            Building Reliable Software from First Principles
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- About & Objective Cards -->
+          <div class="lg:col-span-7 space-y-6" data-aos="fade-up">
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="p-2.5 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                  <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">About Me</h3>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Motivated and detail-oriented Software Engineering student currently pursuing a Bachelor's degree at <strong class="text-slate-900 dark:text-white">The Islamia University of Bahawalpur (3rd Semester)</strong>. Equipped with strong fundamentals in Python programming, object-oriented software design, logic building, data structures, and database principles. Eager to gain practical software engineering experience through dedicated development roles, academic research, and industry software internships.
+              </p>
+            </div>
+
+            <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-brand-900 to-slate-900 text-white border border-slate-800 shadow-lg">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="p-2.5 rounded-xl bg-white/10 text-sky-300">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold">Career Objective &amp; Professional Vision</h3>
+              </div>
+              <p class="text-slate-200 leading-relaxed">
+                Seeking an entry-level <strong class="text-white">Software Developer</strong> or <strong class="text-white">Engineering Intern</strong> position with a progressive technology firm. I aim to apply my foundational background in Python, object-oriented software design, and algorithm development while acquiring hands-on experience in full-stack web applications and agile software development environments.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Facts & Languages -->
+          <div class="lg:col-span-5 space-y-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Quick Details</h3>
+              <ul class="space-y-3.5 text-sm">
+                <li class="flex items-start gap-3">
+                  <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0"></i>
+                  <div>
+                    <span class="block font-semibold text-slate-900 dark:text-white">The Islamia University of Bahawalpur (IUB)</span>
+                    <span class="text-slate-500 dark:text-slate-400">BS Software Engineering • 3rd Semester</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0"></i>
+                  <div>
+                    <span class="block font-semibold text-slate-900 dark:text-white">Location</span>
+                    <span class="text-slate-500 dark:text-slate-400">Bahawalnagar, Punjab, Pakistan</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="phone" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0"></i>
+                  <div>
+                    <span class="block font-semibold text-slate-900 dark:text-white">Phone</span>
+                    <a href="tel:+923090666185" class="text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">+92 309 0666185</a>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0"></i>
+                  <div>
+                    <span class="block font-semibold text-slate-900 dark:text-white">Email</span>
+                    <a href="mailto:muhammad.ahmad774286285@gmail.com" class="text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors break-all">muhammad.ahmad774286285@gmail.com</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="languages" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Languages</h3>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span class="font-medium text-slate-800 dark:text-slate-200">English</span>
+                    <span class="text-xs font-mono text-brand-600 dark:text-brand-400">Native Speaker</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full w-full bg-brand-600 rounded-full"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span class="font-medium text-slate-800 dark:text-slate-200">Urdu</span>
+                    <span class="text-xs font-mono text-brand-600 dark:text-brand-400">Professional Proficiency</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full w-[90%] bg-sky-500 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical & Soft Skills Section -->
+    <section id="skills" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12" data-aos="fade-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">02 / Capabilities</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+              Technical &amp; Soft Skills
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+            Core programming languages, software engineering principles, developer tooling, and collaborative strengths.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Programming -->
+          <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm" data-aos="fade-up">
+            <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-4">Programming</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold shadow-sm">Python</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">HTML5</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">CSS3</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">C++ (Basic)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">SQL (Basic)</span>
+            </div>
+          </div>
+
+          <!-- Software Engineering -->
+          <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm" data-aos="fade-up" data-aos-delay="75">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-4">Software Engineering</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">OOP Design</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Data Structures</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Algorithms</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">System Logic</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Debugging</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">SDLC Basics</span>
+            </div>
+          </div>
+
+          <!-- Developer Tools -->
+          <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm" data-aos="fade-up" data-aos-delay="150">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-4">Developer Tools</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">VS Code</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">PyCharm</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">MS Office</span>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm" data-aos="fade-up" data-aos-delay="225">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-4">Soft Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Problem Solving</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Quick Learner</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Teamwork</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Time Management</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Adaptability</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">Critical Thinking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work & Practical Experience -->
+    <section id="experience" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12" data-aos="fade-up">
+          <span class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">03 / Experience</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+            Work &amp; Practical Experience
+          </h2>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-brand-200 dark:border-brand-900 space-y-10">
+          <!-- Experience 1 -->
+          <article class="relative" data-aos="fade-up">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-600 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                    Junior Python Developer / Academic Project Lead
+                  </h3>
+                  <p class="text-sm font-medium text-brand-600 dark:text-brand-400">
+                    Independent &amp; University Project Labs
+                  </p>
+                </div>
+                <span class="inline-flex items-center self-start whitespace-nowrap shrink-0 px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold">
+                  2023 – Present
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                  <span>Architected and developed modular Python applications incorporating custom data structures, control flow, functions, file I/O operations, and robust error handling.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                  <span>Implemented core Object-Oriented Programming principles (inheritance, encapsulation, polymorphism) to design scalable code bases.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                  <span>Utilized Git and GitHub for daily version control, repository management, and code branching strategies.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                  <span>Created comprehensive technical documentation and program flowcharts to detail software architecture and user workflows.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Experience 2 -->
+          <article class="relative" data-aos="fade-up" data-aos-delay="100">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-600 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                    Software Engineering Student Assistant
+                  </h3>
+                  <p class="text-sm font-medium text-brand-600 dark:text-brand-400">
+                    Department of Computer Science &amp; IT, IUB
+                  </p>
+                </div>
+                <span class="inline-flex items-center self-start whitespace-nowrap shrink-0 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-mono text-xs font-semibold">
+                  2023 – Present
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600 dark:text-sky-400 mt-1 shrink-0"></i>
+                  <span>Collaborated with academic peers on complex algorithm optimization tasks and automated testing scripts.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600 dark:text-sky-400 mt-1 shrink-0"></i>
+                  <span>Participated in peer code reviews and debugging sessions to identify software defects and logical bottlenecks.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600 dark:text-sky-400 mt-1 shrink-0"></i>
+                  <span>Supported fellow students in understanding object-oriented programming concepts and syntax conventions during practical laboratory hours.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Software Projects Section -->
+    <section id="projects" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10" data-aos="fade-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">04 / Portfolio Work</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+              Academic Software Projects
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+              Filter by stack or launch an interactive browser demo for each project.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-sm transition-all">All</button>
+            <button type="button" data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all">Python</button>
+            <button type="button" data-filter="dsa" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all">Data Structures</button>
+            <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all">HTML5 / CSS3</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <article class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-category="python" data-aos="fade-up">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                  <i data-lucide="database" class="w-5 h-5"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-mono text-[11px] font-semibold">
+                  Python / File I/O
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">
+                Student Record &amp; Management System
+              </h3>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-6">
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-600 dark:text-brand-400 mt-1">•</span>
+                  <span>Command-line Python application allowing administrators to create, query, update, and delete student academic records.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-600 dark:text-brand-400 mt-1">•</span>
+                  <span>Structured system modules using class hierarchies and persistent file storage for data management.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">OOP</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">CRUD</span>
+              </div>
+              <button type="button" data-demo="student-system" class="open-demo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Live Demo</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-category="python dsa" data-aos="fade-up" data-aos-delay="100">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                  <i data-lucide="git-fork" class="w-5 h-5"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-mono text-[11px] font-semibold">
+                  Python / Data Structures
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">
+                Algorithmic Problem Solver Suite
+              </h3>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-6">
+                <li class="flex items-start gap-2">
+                  <span class="text-sky-600 dark:text-sky-400 mt-1">•</span>
+                  <span>Implemented linear and non-linear data structures (Lists, Stacks, Queues, Binary Search Trees) in Python to benchmark execution speeds.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-sky-600 dark:text-sky-400 mt-1">•</span>
+                  <span>Developed sorting and searching algorithms to visualize Big-O time and space complexity efficiency.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">BST</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Big-O</span>
+              </div>
+              <button type="button" data-demo="algo-suite" class="open-demo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors">
+                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+                <span>Visualizer</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-category="web" data-aos="fade-up" data-aos-delay="200">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <i data-lucide="layout-template" class="w-5 h-5"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-semibold">
+                  HTML5 / CSS3
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">
+                Basic Web Portal Prototype
+              </h3>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-6">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 dark:text-emerald-400 mt-1">•</span>
+                  <span>Constructed responsive multi-page web interface templates adhering to semantic web standards and accessibility guidelines.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 dark:text-emerald-400 mt-1">•</span>
+                  <span>Engineered clean grid layouts and navigation flows adaptable across desktop, tablet, and mobile viewports.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Semantic</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">A11y</span>
+              </div>
+              <button type="button" data-demo="web-portal" class="open-demo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors">
+                <i data-lucide="monitor-smartphone" class="w-3.5 h-3.5"></i>
+                <span>Preview</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Workshops Section -->
+    <section id="education" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12" data-aos="fade-up">
+          <span class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">05 / Academics</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+            University Education &amp; Workshops
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Degree Card -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm" data-aos="fade-up">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                  Bachelor of Science in Software Engineering (BSSE)
+                </h3>
+                <p class="text-sm font-semibold text-brand-600 dark:text-brand-400 mt-0.5">
+                  The Islamia University of Bahawalpur (IUB)
+                </p>
+              </div>
+              <span class="inline-flex items-center self-start whitespace-nowrap shrink-0 px-3 py-1 rounded-full bg-brand-600 text-white font-mono text-xs font-semibold">
+                3rd Semester
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                <span>Currently completing core coursework in Object-Oriented Programming (OOP), Data Structures &amp; Algorithms, Software Requirements Engineering, and Discrete Mathematics.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="terminal" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                <span>Actively participating in departmental coding exercises, algorithmic design labs, and collaborative team-based software engineering assignments.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="layers" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                <span>Developing multi-module software projects as part of the third-semester practical curriculum and laboratory coursework.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="git-branch" class="w-4 h-4 text-brand-600 dark:text-brand-400 mt-1 shrink-0"></i>
+                <span>Engaged in academic workshops focused on software development lifecycles (SDLC) and version control best practices.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Workshops & Seminars -->
+          <div class="lg:col-span-5 space-y-5" data-aos="fade-up" data-aos-delay="100">
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="p-2.5 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Workshops &amp; Seminars</h3>
+              </div>
+
+              <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-semibold text-sm text-slate-900 dark:text-white">Python Fundamentals &amp; Applications Workshop</h4>
+                    <span class="font-mono text-xs text-brand-600 dark:text-brand-400">2023</span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Intensive hands-on training in Python syntax, problem-solving logic, and modular application structure.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-semibold text-sm text-slate-900 dark:text-white">Agile Development &amp; Version Control Essentials</h4>
+                    <span class="font-mono text-xs text-sky-600 dark:text-sky-400">IUB CS Dept</span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Practical seminar covering collaborative Git workflows, branching strategies, and iterative SDLC methodologies.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12" data-aos="fade-up">
+          <span class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">06 / Connect</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+            Let's Work Together
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2">
+            Looking for a dedicated Software Engineering intern or junior Python developer? Reach out directly or send a message below.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Contact Info Cards -->
+          <div class="lg:col-span-5 space-y-4" data-aos="fade-up">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Email</p>
+                  <a href="mailto:muhammad.ahmad774286285@gmail.com" class="font-semibold text-sm text-slate-900 dark:text-white hover:text-brand-600 truncate block">
+                    muhammad.ahmad774286285@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button type="button" data-copy="muhammad.ahmad774286285@gmail.com" class="copy-btn p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors" aria-label="Copy email address">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Phone / WhatsApp</p>
+                  <a href="tel:+923090666185" class="font-semibold text-sm text-slate-900 dark:text-white hover:text-brand-600">
+                    +92 309 0666185
+                  </a>
+                </div>
+              </div>
+              <button type="button" data-copy="+92 309 0666185" class="copy-btn p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors" aria-label="Copy phone number">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Location</p>
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">Bahawalnagar, Punjab, Pakistan</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form id="contact-form" class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4" data-aos="fade-up" data-aos-delay="100" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                <input id="name" name="name" type="text" required placeholder="e.g. Ali Hassan" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+              <input id="subject" name="subject" type="text" required placeholder="Software Engineering Internship Opportunity" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Tell me about the role, project, or collaboration..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Opens your default mail client addressed to muhammad.ahmad774286285@gmail.com
+              </p>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Send Message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="year"></span> Muhammad Ahmad. Built with HTML5, Tailwind CSS &amp; JavaScript.</p>
+      <a href="#home" class="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+        <span>Back to top</span>
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Demo Modal -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="w-full max-w-3xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-modal-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <span id="demo-modal-badge" class="font-mono text-[11px] text-brand-600 dark:text-brand-400 font-semibold uppercase">Interactive Demo</span>
+          <h3 id="demo-modal-title" class="font-display text-lg font-bold text-slate-900 dark:text-white">Project Demo</h3>
+        </div>
+        <button id="close-demo-modal" type="button" aria-label="Close modal" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="demo-modal-body" class="p-6 max-h-[78vh] overflow-y-auto">
+        <!-- Populated dynamically by js/main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries: Typed.js, AOS, Lucide Icons -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
